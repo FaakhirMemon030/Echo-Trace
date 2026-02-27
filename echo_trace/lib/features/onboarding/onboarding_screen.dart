@@ -24,13 +24,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _isGenerating = true;
     });
 
-    // 1. Generate Cryptographic Keys
-    final keys = CryptoService.generateKeyPair();
+    // 1. Generate Cryptographic Keys (in background)
+    final keys = await CryptoService.generateKeyPairAsync();
     final publicKeyId = CryptoService.deriveUniqueId(keys.publicKey as RSAPublicKey);
 
-    // 2. Register with Firebase (Anonymous)
+    // 2. Register with Firebase (Anonymous) with Timeout
     final firebaseService = FirebaseService();
-    final user = await firebaseService.signInAndSaveAlias(_aliasController.text, publicKeyId);
+    
+    User? user;
+    try {
+      user = await firebaseService.signInAndSaveAlias(_aliasController.text, publicKeyId)
+          .timeout(const Duration(seconds: 5));
+    } catch (e) {
+      debugPrint("Firebase registration timed out or failed: $e");
+    }
 
     if (mounted) {
       if (user != null) {
@@ -38,12 +45,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           MaterialPageRoute(builder: (context) => const DashboardScreen()),
         );
       } else {
-        setState(() {
-          _isGenerating = false;
-        });
+        // Fallback for demo/offline: Proceed even if Firebase fails
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Failed to initialize node. Check connection.")),
+          const SnackBar(content: Text("Warning: Online registration failed. Proceeding in Offline Mode.")),
         );
+        await Future.delayed(const Duration(seconds: 2));
+        if (mounted) {
+           Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (context) => const DashboardScreen()),
+          );
+        }
       }
     }
   }
