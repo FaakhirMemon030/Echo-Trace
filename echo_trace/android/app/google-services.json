@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "874563012097",
+    "project_id": "echo-trace-d287b",
+    "storage_bucket": "echo-trace-d287b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:874563012097:android:11e5040cd1a95935e42200",
+        "android_client_info": {
+          "package_name": "com.example.echo_trace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1Huc_apkFw9wCHui0NNsmNfNzGpnr8yg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
