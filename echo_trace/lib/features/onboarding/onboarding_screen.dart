@@ -4,7 +4,7 @@ import 'package:echo_trace/core/theme.dart';
 import 'package:echo_trace/services/crypto_service.dart';
 import 'package:echo_trace/services/firebase_service.dart';
 import 'package:echo_trace/features/dashboard/dashboard_screen.dart';
-import 'package:pointycastle/export.dart';
+import 'package:pointycastle/export.dart' hide State, Padding;
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
