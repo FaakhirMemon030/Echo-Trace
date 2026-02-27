@@ -71,20 +71,22 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 
                 // Branding
                 Text(
-                  "ECHO-TRACE",
+                  "SNAP-MESH",
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: 28,
-                    letterSpacing: 4,
+                    fontSize: 32,
+                    letterSpacing: 6,
+                    color: AppColors.neonYellow,
                   ),
                 ).animate().fadeIn(duration: 1.seconds).moveY(begin: 20, end: 0),
                 
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 
                 Text(
-                  "You are the Network.",
+                  "The Invisible Messenger",
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.electricBlue.withOpacity(0.7),
-                    letterSpacing: 1.5,
+                    color: AppColors.neonYellow.withOpacity(0.6),
+                    letterSpacing: 2,
+                    fontWeight: FontWeight.w300,
                   ),
                 ).animate().fadeIn(duration: 1.seconds, delay: 500.ms),
               ],
@@ -107,7 +109,7 @@ class EchoSpherePainter extends CustomPainter {
 
     // Pulse Wave
     final pulsePaint = Paint()
-      ..color = AppColors.electricBlue.withOpacity(1.0 - animationValue)
+      ..color = AppColors.neonYellow.withOpacity(1.0 - animationValue)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     
@@ -116,11 +118,11 @@ class EchoSpherePainter extends CustomPainter {
     // Core Sphere
     final gradient = RadialGradient(
       colors: [
-        AppColors.electricBlue,
-        AppColors.electricBlue.withOpacity(0.1),
+        AppColors.neonYellow,
+        AppColors.neonYellow.withOpacity(0.2),
         Colors.transparent,
       ],
-      stops: const [0.0, 0.7, 1.0],
+      stops: const [0.0, 0.6, 1.0],
     );
 
     final spherePaint = Paint()
@@ -129,7 +131,7 @@ class EchoSpherePainter extends CustomPainter {
     canvas.drawCircle(center, radius / 2, spherePaint);
     
     // Digital Pulse Center
-    final corePaint = Paint()..color = AppColors.electricBlue;
+    final corePaint = Paint()..color = AppColors.neonYellow;
     canvas.drawCircle(center, 4, corePaint);
   }
 

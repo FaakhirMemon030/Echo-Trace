@@ -90,15 +90,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "IDENTITY",
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 24),
+              "ZERO FRICTION",
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 24, color: AppColors.neonYellow),
             ).animate().fadeIn().moveX(begin: -20, end: 0),
             
             const SizedBox(height: 8),
             
             Text(
-              "No numbers. No emails. Just you.",
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.mutedGray),
+              "Enter your Snapchat Username to start.",
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.ghostWhite.withOpacity(0.6)),
             ).animate().fadeIn(delay: 200.ms),
             
             const SizedBox(height: 48),
@@ -106,13 +106,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             TextField(
               controller: _aliasController,
               decoration: InputDecoration(
-                hintText: "Enter Alias (e.g., SilentHawk)",
-                hintStyle: TextStyle(color: AppColors.mutedGray.withOpacity(0.5)),
-                enabledBorder: const UnderlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.mutedGray),
+                hintText: "Snapchat Username (e.g., Ghost_User)",
+                hintStyle: TextStyle(color: AppColors.ghostWhite.withOpacity(0.3)),
+                filled: true,
+                fillColor: AppColors.surface.withOpacity(0.5),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: AppColors.neonYellow.withOpacity(0.3)),
                 ),
-                focusedBorder: const UnderlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.electricBlue),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: AppColors.neonYellow.withOpacity(0.1)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppColors.neonYellow),
                 ),
               ),
               style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 18, letterSpacing: 1),
@@ -128,8 +136,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       width: 60,
                       height: 60,
                       child: CircularProgressIndicator(
-                        strokeWidth: 1,
-                        color: AppColors.electricBlue,
+                        strokeWidth: 2,
+                        color: AppColors.neonYellow,
                       ),
                     ),
                     const SizedBox(height: 24),
