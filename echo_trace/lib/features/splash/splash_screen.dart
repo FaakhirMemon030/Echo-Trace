@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:echo_trace/core/theme.dart';
+import 'package:echo_trace/features/onboarding/onboarding_screen.dart';
 import 'dart:math' as math;
 
 class SplashScreen extends StatefulWidget {
@@ -23,7 +24,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     // Transition to onboarding after 2.5 seconds
     Future.delayed(const Duration(milliseconds: 3000), () {
-      // TODO: Navigate to Onboarding
+      if (mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+        );
+      }
     });
   }
 
