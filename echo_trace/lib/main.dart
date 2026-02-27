@@ -4,19 +4,19 @@ import 'package:echo_trace/core/theme.dart';
 import 'package:echo_trace/features/splash/splash_screen.dart';
 
 import 'package:firebase_core/firebase_core.dart';
-// import 'package:echo_trace/firebase_options.dart'; // Uncomment after running flutterfire configure
+import 'package:echo_trace/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // try {
-  //   await Firebase.initializeApp(
-  //     options: DefaultFirebaseOptions.currentPlatform,
-  //   );
-  // } catch (e) {
-  //   debugPrint("Firebase initialization failed: $e");
-  //   // If flutterfire configure hasn't been run yet, this will fail.
-  // }
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    debugPrint("Firebase initialization failed: $e");
+    // If flutterfire configure hasn't been run yet, this will fail.
+  }
 
   runApp(
     const ProviderScope(
