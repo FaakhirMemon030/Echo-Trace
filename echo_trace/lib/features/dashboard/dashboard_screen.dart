@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:echo_trace/core/theme.dart';
 import 'package:echo_trace/features/chat/chat_screen.dart';

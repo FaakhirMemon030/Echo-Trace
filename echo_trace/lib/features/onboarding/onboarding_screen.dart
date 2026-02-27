@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:echo_trace/core/theme.dart';
 import 'package:echo_trace/services/crypto_service.dart';
-import 'package:echo_trace/features/dashboard/dashboard_screen.dart'; // Placeholder for next phase
+import 'package:echo_trace/services/firebase_service.dart';
+import 'package:echo_trace/features/dashboard/dashboard_screen.dart';
+import 'package:pointycastle/export.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -22,16 +24,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _isGenerating = true;
     });
 
-    // Simulate cryptographic key generation and futuristic scanning
-    await Future.delayed(const Duration(seconds: 2));
-    
-    // In a real app, we'd save the key and alias here
-    // final keys = CryptoService.generateKeyPair();
-    
+    // 1. Generate Cryptographic Keys
+    final keys = CryptoService.generateKeyPair();
+    final publicKeyId = CryptoService.deriveUniqueId(keys.publicKey as RSAPublicKey);
+
+    // 2. Register with Firebase (Anonymous)
+    final firebaseService = FirebaseService();
+    final user = await firebaseService.signInAndSaveAlias(_aliasController.text, publicKeyId);
+
     if (mounted) {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const DashboardScreen()),
-      );
+      if (user != null) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const DashboardScreen()),
+        );
+      } else {
+        setState(() {
+          _isGenerating = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Failed to initialize node. Check connection.")),
+        );
+      }
     }
   }
 
