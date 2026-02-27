@@ -6,7 +6,7 @@ import 'package:pointycastle/export.dart';
 import 'package:crypto/crypto.dart';
 
 class CryptoService {
-  static const int keyStrength = 2048;
+  static const int keyStrength = 1024;
 
   /// Generates a new RSA key pair in a background isolate.
   static Future<AsymmetricKeyPair<PublicKey, PrivateKey>> generateKeyPairAsync() async {

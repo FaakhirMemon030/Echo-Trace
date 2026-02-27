@@ -17,45 +17,65 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final TextEditingController _aliasController = TextEditingController();
   bool _isGenerating = false;
+  String _statusMessage = "GENERATING KEY...";
 
   void _handleJoin() async {
     if (_aliasController.text.isEmpty) return;
 
     setState(() {
       _isGenerating = true;
+      _statusMessage = "GENERATING KEY...";
     });
 
-    // 1. Generate Cryptographic Keys (in background)
-    final keys = await CryptoService.generateKeyPairAsync();
-    final publicKeyId = CryptoService.deriveUniqueId(keys.publicKey as RSAPublicKey);
-
-    // 2. Register with Firebase (Anonymous) with Timeout
-    final firebaseService = FirebaseService();
-    
-    User? user;
     try {
-      user = await firebaseService.signInAndSaveAlias(_aliasController.text, publicKeyId)
-          .timeout(const Duration(seconds: 5));
-    } catch (e) {
-      debugPrint("Firebase registration timed out or failed: $e");
-    }
+      // 1. Generate Cryptographic Keys (in background)
+      final keys = await CryptoService.generateKeyPairAsync();
+      final publicKeyId = CryptoService.deriveUniqueId(keys.publicKey as RSAPublicKey);
 
-    if (mounted) {
-      if (user != null) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const DashboardScreen()),
-        );
-      } else {
-        // Fallback for demo/offline: Proceed even if Firebase fails
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Warning: Online registration failed. Proceeding in Offline Mode.")),
-        );
-        await Future.delayed(const Duration(seconds: 2));
-        if (mounted) {
-           Navigator.of(context).pushReplacement(
+      if (mounted) {
+        setState(() {
+          _statusMessage = "CONNECTING TO NETWORK...";
+        });
+      }
+
+      // 2. Register with Firebase (Anonymous) with Timeout
+      final firebaseService = FirebaseService();
+      
+      User? user;
+      try {
+        user = await firebaseService.signInAndSaveAlias(_aliasController.text, publicKeyId)
+            .timeout(const Duration(seconds: 4));
+      } catch (e) {
+        debugPrint("Firebase registration timed out or failed: $e");
+      }
+
+      if (mounted) {
+        if (user != null) {
+          Navigator.of(context).pushReplacement(
             MaterialPageRoute(builder: (context) => const DashboardScreen()),
           );
+        } else {
+          // Fallback for demo/offline: Proceed even if Firebase fails
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Proceeding in Offline Mode.")),
+          );
+          await Future.delayed(const Duration(seconds: 1));
+          if (mounted) {
+             Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (context) => const DashboardScreen()),
+            );
+          }
         }
+      }
+    } catch (e) {
+      debugPrint("Critical Error in Onboarding: $e");
+      if (mounted) {
+        setState(() {
+          _isGenerating = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Error: $e")),
+        );
       }
     }
   }
@@ -112,9 +132,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         color: AppColors.electricBlue,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 24),
                     Text(
-                      "GENERATING KEY...",
+                      _statusMessage,
                       style: Theme.of(context).textTheme.labelLarge,
                     ).animate(onPlay: (c) => c.repeat()).shimmer(),
                   ],
