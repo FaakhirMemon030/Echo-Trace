@@ -3,7 +3,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:echo_trace/core/theme.dart';
 import 'package:echo_trace/features/splash/splash_screen.dart';
 
-void main() {
+import 'package:firebase_core/firebase_core.dart';
+// import 'package:echo_trace/firebase_options.dart'; // Uncomment after running flutterfire configure
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // try {
+  //   await Firebase.initializeApp(
+  //     options: DefaultFirebaseOptions.currentPlatform,
+  //   );
+  // } catch (e) {
+  //   debugPrint("Firebase initialization failed: $e");
+  //   // If flutterfire configure hasn't been run yet, this will fail.
+  // }
+
   runApp(
     const ProviderScope(
       child: EchoTraceApp(),
