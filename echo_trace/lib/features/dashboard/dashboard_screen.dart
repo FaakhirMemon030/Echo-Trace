@@ -93,12 +93,12 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "GHOST MAP",
-                        style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 18),
+                        "3D RADAR",
+                        style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 18, color: AppColors.neonYellow),
                       ),
                       Text(
-                        "ACTIVE NODES: 14",
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 10, color: AppColors.phosphorGreen),
+                        "SCANNING FOR USERS...",
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 10, color: AppColors.neonYellow.withOpacity(0.7)),
                       ),
                     ],
                   ),
@@ -109,17 +109,18 @@ class _DashboardScreenState extends State<DashboardScreen> with TickerProviderSt
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.phosphorGreen, width: 0.5),
-                        borderRadius: BorderRadius.circular(4),
+                        color: AppColors.neonYellow.withOpacity(0.1),
+                        border: Border.all(color: AppColors.neonYellow, width: 0.5),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.wifi_tethering, color: AppColors.phosphorGreen, size: 14),
+                          const Icon(Icons.radar, color: AppColors.neonYellow, size: 14),
                           const SizedBox(width: 8),
                           Text(
-                            "STRONG",
-                            style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 10, color: AppColors.phosphorGreen),
+                            "SECURE",
+                            style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 10, color: AppColors.neonYellow),
                           ),
                         ],
                       ),
@@ -209,17 +210,21 @@ class GhostMapPainter extends CustomPainter {
     }
 
     final paint = Paint()
-      ..color = AppColors.electricBlue.withOpacity(0.3)
+      ..color = AppColors.neonYellow.withOpacity(0.1)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.5;
 
-    // Draw grid lines
-    for (double i = 0; i < size.width; i += 50) {
-      canvas.drawLine(Offset(i, 0), Offset(i, size.height), paint);
+    // Draw circular radar rings
+    for (double r = 50; r < size.width; r += 80) {
+      canvas.drawCircle(center, r, paint);
     }
-    for (double i = 0; i < size.height; i += 50) {
-      canvas.drawLine(Offset(0, i), Offset(size.width, i), paint);
-    }
+
+    // Draw scanning lines
+    final angle = animationValue * math.pi * 2;
+    final linePaint = Paint()
+      ..color = AppColors.neonYellow.withOpacity(0.4)
+      ..strokeWidth = 1.5;
+    canvas.drawLine(center, center + Offset(math.cos(angle), math.sin(angle)) * size.width, linePaint);
 
     // Draw connections (Hop lines)
     final connectionPaint = Paint()
@@ -229,13 +234,12 @@ class GhostMapPainter extends CustomPainter {
     for (var node in peerNodes) {
       final nodePos = Offset(node.dx * size.width, node.dy * size.height);
       
-      // Animated electric arc logic
       final distance = (nodePos - center).distance;
       if (distance < 300) {
         final opacity = (1.0 - (distance / 300)).clamp(0.0, 1.0);
         connectionPaint.shader = LinearGradient(
           colors: [
-            AppColors.electricBlue.withOpacity(opacity),
+            AppColors.neonYellow.withOpacity(opacity),
             Colors.transparent,
           ],
           begin: Alignment.center,
@@ -247,24 +251,22 @@ class GhostMapPainter extends CustomPainter {
       
       // Draw Peer Node
       final nodePaint = Paint()
-        ..color = AppColors.electricBlue.withOpacity(0.8)
+        ..color = AppColors.neonYellow.withOpacity(0.8)
         ..style = PaintingStyle.fill;
       
       canvas.drawCircle(nodePos, 4, nodePaint);
-      canvas.drawCircle(nodePos, 8 + math.sin(animationValue * math.pi * 2) * 4, 
-          nodePaint..color = AppColors.electricBlue.withOpacity(0.2));
     }
 
     // Draw User Node (Center)
     final userPaint = Paint()
-      ..color = AppColors.electricBlue
+      ..color = AppColors.neonYellow
       ..style = PaintingStyle.fill;
     
     canvas.drawCircle(center, 6, userPaint);
     
     // Scanning Pulse
     final pulsePaint = Paint()
-      ..color = AppColors.electricBlue.withOpacity(1.0 - animationValue)
+      ..color = AppColors.neonYellow.withOpacity(0.8 * (1.0 - animationValue))
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
     canvas.drawCircle(center, size.width * animationValue, pulsePaint);
