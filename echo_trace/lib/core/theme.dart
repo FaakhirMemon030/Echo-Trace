@@ -6,6 +6,7 @@ class AppColors {
   static const Color surface = Color(0xFF1A0B2E);
   static const Color mainPurple = Color(0xFF6A0DAD);
   static const Color neonYellow = Color(0xFFE1FF00); // Snap-Mesh Accent
+  static const Color sosRed = Color(0xFFFF3131); // Utility color for alerts
   static const Color ghostWhite = Color(0xFFF5F5F5);
   static const Color mutedGray = Color(0xFF8E8E8E);
 }

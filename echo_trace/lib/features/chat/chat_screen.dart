@@ -43,8 +43,8 @@ class _ChatScreenState extends State<ChatScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           decoration: BoxDecoration(
-                            border: Border.all(color: msg['isMe'] ? AppColors.electricBlue : AppColors.mutedGray, width: 0.5),
-                            color: msg['isMe'] ? AppColors.electricBlue.withOpacity(0.05) : AppColors.mutedGray.withOpacity(0.1),
+                            border: Border.all(color: msg['isMe'] ? AppColors.neonYellow : AppColors.mutedGray, width: 0.5),
+                            color: msg['isMe'] ? AppColors.neonYellow.withOpacity(0.05) : AppColors.mutedGray.withOpacity(0.1),
                           ),
                           child: Text(
                             msg['text'],
@@ -89,7 +89,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.send_rounded, color: AppColors.electricBlue),
+            icon: const Icon(Icons.send_rounded, color: AppColors.neonYellow),
             onPressed: () {},
           ),
         ],

@@ -64,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   painter: EchoSpherePainter(animationValue: _pulseController.value),
                 )
                     .animate(onPlay: (controller) => controller.repeat())
-                    .shimmer(duration: 2.seconds, color: AppColors.electricBlue.withOpacity(0.3))
+                    .shimmer(duration: 2.seconds, color: AppColors.neonYellow.withOpacity(0.3))
                     .scale(begin: const Offset(0.8, 0.8), end: const Offset(1.0, 1.0), duration: 1.seconds, curve: Curves.easeInOut),
                 
                 const SizedBox(height: 48),
